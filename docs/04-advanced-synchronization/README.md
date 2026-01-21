@@ -26,7 +26,7 @@ import java.util.concurrent.locks.ReentrantLock;
 @Slf4j
 public class ReentrantLockExample {
     // 공정한 자물쇠(객체)를 만듭니다.
-    private final ReentrantLock lock = new ReentrantLock();
+    private final ReentrantLock lock = new ReentrantLock(true);
     private int counter = 0;
 
     /**
