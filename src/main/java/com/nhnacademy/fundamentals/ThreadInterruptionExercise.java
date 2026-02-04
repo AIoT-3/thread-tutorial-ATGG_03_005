@@ -19,11 +19,32 @@ public class ThreadInterruptionExercise {
         // 1. while (!Thread.currentThread().isInterrupted()) 루프를 사용하세요.
         // 2. Thread.sleep() 시 발생하는 InterruptedException을 catch하여 interrupt 상태를 다시 설정하세요.
         // 참고: https://www.baeldung.com/java-thread-stop
+        Thread thread = new Thread(() -> {
+            int count = 1;
+            // 힌트 1: 인터럽트 상태를 체크하며 루프 실행
+            while (!Thread.currentThread().isInterrupted() && count <= 10) {
+                try {
+                    log.info("my-thread : {},Count: {}", Thread.currentThread().getName(), count++);
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+
+                    log.info("InterruptedException 발생! 작업을 중단합니다.");
+                    Thread.currentThread().interrupt();
+                }
+            }
+            log.info("작업이 중단되었습니다.");
+        });
+
+        thread.start();
 
         log.info("메인: 3초 대기 중...");
         Thread.sleep(3000);
 
+
         log.info("메인: 작업 중단 신호를 보냅니다.");
+        thread.interrupt();
+
         // 여기에 스레드 중단 코드를 작성하세요.
     }
-}
+    }
+

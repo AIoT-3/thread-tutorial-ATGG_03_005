@@ -15,19 +15,23 @@ public class ThreadCreationExercise {
         log.info("메인 스레드 시작: {}", Thread.currentThread().getName());
 
         // TODO#2-1: 아래에 정의한 MyRunnable 클래스의 인스턴스를 생성하고,
+        Thread runnable = new Thread(new MyRunnable());
         // 이를 이용해 Thread 객체를 만들어 실행(start) 시키는 코드를 작성하세요.
         // 힌트: Thread thread = new Thread(new MyRunnable());
         // 참고: https://www.baeldung.com/java-runnable-vs-extending-thread
-
+        runnable.setName("runnable");
+        runnable.start();
         log.info("메인 스레드 종료");
     }
 }
 
 // TODO#2-2: Runnable 인터페이스를 구현하는 MyRunnable 클래스를 아래에 작성해보세요.
 // 힌트: 
-// class MyRunnable implements Runnable {
-//     @Override
-//     public void run() {
-//         // 로그 출력 등 작업 수행
-//     }
-// }
+@Slf4j
+class MyRunnable implements Runnable {
+     @Override
+     public void run() {
+        log.info("my-thread : {}", Thread.currentThread().getName());
+
+     }
+ }
