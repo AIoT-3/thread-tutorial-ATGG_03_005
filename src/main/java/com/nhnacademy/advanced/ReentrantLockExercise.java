@@ -40,13 +40,28 @@ public class ReentrantLockExercise {
         // 메인 스레드에서 약간 대기 후 두 번째 스레드 시작
         Thread.sleep(100);
 
-        // TODO#4-2: tryLock(long time, TimeUnit unit)을 사용하여 
+        // TODO#4-2: tryLock(long time, TimeUnit unit)을 사용하여
         // 1초 동안 락을 획득하려고 시도하고, 획득에 실패하면 "락 획득 시간 초과" 메시지를 출력하는 코드를 작성해보세요.
         // 획득 성공 시에는 counter를 1 증가시키고 락을 해제해야 합니다.
         // 참고: https://www.baeldung.com/java-concurrent-locks
+
         Thread t2 = new Thread(() -> {
             log.info("Worker-2 가 락 획득을 시도합니다.");
             // 여기에 작성하세요.
+            try {
+                exercise.lock.tryLock(1,TimeUnit.SECONDS);
+                if(exercise.lock.tryLock() == false){
+                    log.info("락 획득 시간 초과");
+                }else{
+                    exercise.counter = exercise.counter+1;
+                }
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }finally {
+                exercise.lock.unlock();
+            }
+
+
         }, "Worker-2");
 
         t2.start();

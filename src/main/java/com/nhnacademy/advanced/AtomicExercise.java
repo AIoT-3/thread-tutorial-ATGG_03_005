@@ -12,7 +12,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 @Slf4j
 public class AtomicExercise {
-    private final AtomicInteger counter = new AtomicInteger(0);
+    private static final AtomicInteger counter = new AtomicInteger(0);
 
     public void increment() {
         counter.incrementAndGet();
@@ -40,7 +40,11 @@ public class AtomicExercise {
 
         log.info("최종 카운트: {}", exercise.getCounter());
 
-        // TODO#4-1: compareAndSet(expect, update) 메소드를 사용하여 
+        // TODO#4-1: compareAndSet(expect, update) 메소드를 사용하여
+        counter.compareAndSet(20000, 0);
+        if(exercise.getCounter()==0){
+            log.info("카운터가 0으로 초기화 되었습니다.");
+        }
         // counter의 값이 20,000일 경우 0으로 초기화하는 코드를 작성해보세요.
         // 초기화 성공 시 "카운터가 0으로 초기화되었습니다."라고 로그를 출력하세요.
         // 참고: https://www.baeldung.com/java-atomic-variables
