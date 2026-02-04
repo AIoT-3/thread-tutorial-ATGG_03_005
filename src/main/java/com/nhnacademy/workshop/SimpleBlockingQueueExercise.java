@@ -1,6 +1,7 @@
 package com.nhnacademy.workshop;
 
 import lombok.extern.slf4j.Slf4j;
+
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -19,28 +20,6 @@ public class SimpleBlockingQueueExercise<T> {
     public SimpleBlockingQueueExercise(int capacity) {
         this.capacity = capacity;
     }
-
-    public synchronized void put(T item) throws InterruptedException {
-        while (queue.size() == capacity) {
-            wait(); 
-        }
-        queue.add(item);
-        // 여기에 현재 큐 크기를 로그로 출력하는 코드를 추가하세요.
-        notifyAll(); 
-    }
-
-    public synchronized T take() throws InterruptedException {
-        while (queue.isEmpty()) {
-            wait(); 
-        }
-        T item = queue.poll();
-        // 여기에 현재 큐 크기를 로그로 출력하는 코드를 추가하세요.
-        notifyAll(); 
-        return item;
-    }
-
-    // TODO#6-1: SimpleBlockingQueue의 현재 데이터 개수를 반환하는 size() 메소드를 추가하세요.
-    // 참고: https://www.baeldung.com/java-blocking-queue
 
     public static void main(String[] args) throws InterruptedException {
         SimpleBlockingQueueExercise<Integer> queue = new SimpleBlockingQueueExercise<>(2);
@@ -71,5 +50,32 @@ public class SimpleBlockingQueueExercise<T> {
         consumer.start();
         producer.join();
         consumer.join();
+    }
+
+    public synchronized void put(T item) throws InterruptedException {
+        while (queue.size() == capacity) {
+            wait();
+        }
+        queue.add(item);
+        // 여기에 현재 큐 크기를 로그로 출력하는 코드를 추가하세요.
+        log.info("Put item : {}, queue size : {}", item, size());
+        notifyAll();
+    }
+
+    public synchronized T take() throws InterruptedException {
+        while (queue.isEmpty()) {
+            wait();
+        }
+        T item = queue.poll();
+        // 여기에 현재 큐 크기를 로그로 출력하는 코드를 추가하세요.
+        log.info("Take item : {}, queue size : {}", item, size());
+        notifyAll();
+        return item;
+    }
+    // 참고: https://www.baeldung.com/java-blocking-queue
+
+    // TODO#6-1: SimpleBlockingQueue의 현재 데이터 개수를 반환하는 size() 메소드를 추가하세요.
+    public synchronized int size() {
+        return queue.size();
     }
 }
