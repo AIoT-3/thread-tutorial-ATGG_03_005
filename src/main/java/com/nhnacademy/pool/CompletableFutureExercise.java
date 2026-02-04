@@ -1,6 +1,7 @@
 package com.nhnacademy.pool;
 
 import lombok.extern.slf4j.Slf4j;
+
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -14,8 +15,15 @@ import java.util.concurrent.CompletableFuture;
 public class CompletableFutureExercise {
     public static void main(String[] args) {
         // TODO#5-3-1: supplyAsync를 사용하여 "Hello"를 반환하는 비동기 작업을 만드세요.
-        // TODO#5-3-2: thenApply를 사용하여 뒤에 " World"를 추가하세요.
-        // TODO#5-3-3: thenAccept를 사용하여 최종 결과를 로그로 출력하세요.
-        // TODO#5-3-4: join을 사용하여 모든 작업이 완료될 때까지 기다리세요.
+        CompletableFuture.supplyAsync(() -> {
+            return "hello";
+        }).thenApply(data -> {
+            // TODO#5-3-2: thenApply를 사용하여 뒤에 " World"를 추가하세요.
+            return data + " World";
+        }).thenAccept(result -> {
+            // TODO#5-3-3: thenAccept를 사용하여 최종 결과를 로그로 출력하세요.
+            log.info("최종 결과 : {}", result);
+        }).join(); // TODO#5-3-4: join을 사용하여 모든 작업이 완료될 때까지 기다리세요.
+
     }
 }
