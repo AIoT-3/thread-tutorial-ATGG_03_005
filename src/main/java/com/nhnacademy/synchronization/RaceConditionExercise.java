@@ -13,17 +13,6 @@ import lombok.extern.slf4j.Slf4j;
 public class RaceConditionExercise {
     private int counter = 0;
 
-    public void increment() {
-        // TODO#3-1: 이 메소드에 적절한 동기화(synchronized) 처리를 하여 
-        // 여러 스레드가 동시에 호출해도 데이터가 유실되지 않도록 하세요.
-        // 참고: https://www.baeldung.com/java-synchronized
-        counter++;
-    }
-
-    public int getCounter() {
-        return counter;
-    }
-
     public static void main(String[] args) throws InterruptedException {
         RaceConditionExercise exercise = new RaceConditionExercise();
 
@@ -42,11 +31,22 @@ public class RaceConditionExercise {
 
         log.info("최종 카운트 결과: {}", exercise.getCounter());
         log.info("기대했던 결과: 20000");
-        
+
         if (exercise.getCounter() == 20000) {
             log.info("성공: 데이터 정합성이 유지되었습니다.");
         } else {
             log.error("실패: 데이터가 유실되었습니다.");
         }
+    }
+
+    public synchronized void increment() {
+        // TODO#3-1: 이 메소드에 적절한 동기화(synchronized) 처리를 하여
+        // 여러 스레드가 동시에 호출해도 데이터가 유실되지 않도록 하세요.
+        // 참고: https://www.baeldung.com/java-synchronized
+        counter++;
+    }
+
+    public int getCounter() {
+        return counter;
     }
 }
